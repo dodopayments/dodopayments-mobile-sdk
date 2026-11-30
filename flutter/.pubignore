@@ -1,7 +1,7 @@
 # A .pubignore in a directory fully replaces that directory's .gitignore for
 # packaging purposes (unlike npm, which ignores .npmignore/.gitignore
 # entirely once "files" is set in package.json — verified empirically for
-# both). This mirrors flutter/.gitignore, minus the ios/DodoCheckoutCore
+# both). This mirrors flutter/.gitignore, minus the vendored DodoCheckoutCore
 # exclusion, so the Swift core vendored at release time by
 # scripts/sync-ios-core.sh actually ships, without permanently un-ignoring
 # it in git.
@@ -22,6 +22,8 @@ example/build/
 # iOS
 ios/.symlinks/
 Pods/
+ios/dodopayments_checkout/.build/
+ios/dodopayments_checkout/.swiftpm/
 
 # Android
 android/.gradle/

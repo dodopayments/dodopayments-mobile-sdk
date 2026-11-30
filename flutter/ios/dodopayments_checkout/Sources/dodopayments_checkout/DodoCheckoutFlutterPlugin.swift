@@ -1,10 +1,10 @@
 import Flutter
 import UIKit
 
-// NOTE: There is deliberately no `import DodoCheckout` here. The podspec
-// compiles the iOS core's Swift sources (swift/Sources/DodoCheckout) into this
-// same pod, so `DodoCheckout`, `CheckoutError`, ... are
-// members of this module. See dodopayments_checkout.podspec.
+// NOTE: There is deliberately no `import DodoCheckout` here. The podspec and
+// Package.swift compile the iOS core's Swift sources (swift/Sources/DodoCheckout)
+// into this same module, so `DodoCheckout`, `CheckoutError`, ... are members of
+// it. See dodopayments_checkout.podspec and dodopayments_checkout/Package.swift.
 
 /// Thin bridge between the Pigeon-generated `DodoCheckoutHostApi` and the
 /// iOS core. No checkout logic lives here — validation, the

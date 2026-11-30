@@ -81,11 +81,11 @@ jobs:
           printf '%s\n' "$OUT"
 
           if ! printf '%s\n' "$OUT" | grep -qF 'DodoCheckoutCore'; then
-            echo "ios/DodoCheckoutCore is missing from the package — aborting before publish." >&2
+            echo "The vendored DodoCheckoutCore is missing from the package — aborting before publish." >&2
             exit 1
           fi
 
-          # Check against the submodule source, not ios/DodoCheckoutCore: looping
+          # Check against the submodule source, not the vendored DodoCheckoutCore: looping
           # over the vendored copy would only ever compare it to itself, so a
           # file the sync missed is silently never looked for.
           shopt -s nullglob

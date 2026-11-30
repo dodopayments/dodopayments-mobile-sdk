@@ -23,7 +23,7 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
   # Pigeon generates lib/src/messages.g.dart, android/.../Messages.g.kt and
-  # ios/Classes/Messages.g.swift from pigeons/messages.dart. Regenerate with:
+  # ios/dodopayments_checkout/Sources/dodopayments_checkout/Messages.g.swift from pigeons/messages.dart. Regenerate with:
   #   dart run pigeon --input pigeons/messages.dart
   # The three Messages.* files are checked in (may be hand-maintained in lockstep
   # with this schema). All three MUST agree on field order and custom type-ids.
