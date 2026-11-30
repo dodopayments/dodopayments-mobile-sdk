@@ -57,6 +57,7 @@ internal class BrowserCheckoutHostActivity : ComponentActivity() {
         }
         this.checkoutUrl = checkoutUrl
         this.returnUrl = returnUrl
+        CheckoutCoordinator.hostTaskId = taskId
         this.matcher = ReturnUrlMatcher(returnUrl)
         this.customization = (savedInstanceState?.getBundle(STATE_BROWSER_CUSTOMIZATION)
             ?: intent.getBundleExtra(EXTRA_BROWSER_CUSTOMIZATION))
@@ -120,6 +121,9 @@ internal class BrowserCheckoutHostActivity : ComponentActivity() {
         // for every CANCELLED (and PENDING) outcome: this is exactly the
         // scenario that record exists to survive, and the merchant reconciles
         // it via getAbandonedSession() on next launch.
+        if (isFinishing && CheckoutCoordinator.hostTaskId == taskId) {
+            CheckoutCoordinator.hostTaskId = null
+        }
         if (!delivered && isFinishing) {
             delivered = true
             CheckoutCoordinator.guard.end()
