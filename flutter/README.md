@@ -16,7 +16,7 @@ dependencies:
   dodopayments_checkout: ^1.0.0
 ```
 
-Requirements: Flutter 3.44+ / Dart 3.12+, iOS 16+, Android minSdk 23.
+Requirements: Flutter 3.44+ / Dart 3.12+, iOS 16+ (built with Xcode 26+ / Swift 6.2+, which the iOS core needs), Android minSdk 23.
 
 ## Setup
 

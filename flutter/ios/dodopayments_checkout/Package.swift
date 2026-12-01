@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.2
 // Swift Package Manager manifest for the iOS side of the dodopayments_checkout
 // Flutter plugin, following Flutter's layout for plugin authors:
 // https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-plugin-authors
