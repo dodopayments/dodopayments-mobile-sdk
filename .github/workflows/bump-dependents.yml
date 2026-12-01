@@ -44,10 +44,12 @@ jobs:
       - name: Open a PR with the bump
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
-          # A PAT, not secrets.GITHUB_TOKEN — PRs opened with GITHUB_TOKEN
-          # don't trigger other workflows (GitHub's anti-recursion behavior),
-          # so ci.yml would never run on this PR otherwise.
-          token: ${{ secrets.BUMP_DEPENDENTS_TOKEN }}
+          # Prefer a PAT: PRs opened with GITHUB_TOKEN don't trigger other
+          # workflows (GitHub's anti-recursion behavior), so ci.yml won't run
+          # on the PR by itself. Without the secret, still open the PR with
+          # GITHUB_TOKEN (close and reopen it to start CI) rather than failing
+          # the run, which is what happened on every release before.
+          token: ${{ secrets.BUMP_DEPENDENTS_TOKEN || github.token }}
           branch: bot/bump-dependents-${{ github.event.workflow_run.head_branch }}
           title: "${{ env.BUMP_SUMMARY }}"
           commit-message: "${{ env.BUMP_SUMMARY }}"

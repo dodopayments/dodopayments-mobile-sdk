@@ -102,6 +102,9 @@ otherwise.
    Pull requests: write).
 2. Add it as the `BUMP_DEPENDENTS_TOKEN` secret.
 
+Without the secret the workflow falls back to `GITHUB_TOKEN`: the PR still
+opens, but CI doesn't start on it until you close and reopen the PR.
+
 ## Releasing a package
 
 Bump the version, merge to `main`, then push the matching tag. Each package's
