@@ -3,7 +3,8 @@
   // target needs to actually emit declarations, so it gets its own config.
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "noEmit": false
+    "noEmit": false,
+    "rootDir": "./src"
   },
   "include": ["src"],
   "exclude": ["node_modules", "lib", "example", "__tests__"]
