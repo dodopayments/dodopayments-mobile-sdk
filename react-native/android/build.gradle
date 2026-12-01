@@ -48,8 +48,14 @@ android {
     sourceCompatibility JavaVersion.VERSION_17
     targetCompatibility JavaVersion.VERSION_17
   }
-  kotlinOptions {
-    jvmTarget = "17"
+}
+
+// Set through the compile tasks rather than android.kotlinOptions, which only
+// exists when the Kotlin plugin is applied: with AGP 9's built-in Kotlin the
+// guard above skips that plugin and android.kotlinOptions is gone.
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+  compilerOptions {
+    jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
   }
 }
 
