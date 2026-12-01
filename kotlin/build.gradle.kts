@@ -11,7 +11,7 @@ plugins {
 // coordinates here keeps a local publishToMavenLocal or composite build
 // resolving the dependency that RN/Flutter declare.
 group = "com.github.dodopayments"
-version = findProperty("jitpackVersion")?.toString() ?: "kotlin-v1.1.2"
+version = findProperty("jitpackVersion")?.toString() ?: "kotlin-v1.1.3"
 
 android {
     namespace = "com.dodopayments.checkout"

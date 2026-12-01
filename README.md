@@ -31,7 +31,7 @@ on iOS, a Custom Tab (`androidx.browser.customtabs`) on Android.
 maven { url = uri("https://jitpack.io") }
 
 // build.gradle.kts
-implementation("com.github.dodopayments:dodopayments-mobile-sdk:kotlin-v1.1.2")
+implementation("com.github.dodopayments:dodopayments-mobile-sdk:kotlin-v1.1.3")
 ```
 
 **React Native**

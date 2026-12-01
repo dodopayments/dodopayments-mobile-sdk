@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.3
 
 - Fix: the checkout result is no longer lost when the app's launcher
   activity has `android:taskAffinity=""` (the `flutter create` default).
