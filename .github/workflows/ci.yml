@@ -40,7 +40,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: ./gradlew test
+      - run: ./gradlew test lintDebug
 
   flutter:
     name: Flutter (flutter test)
@@ -54,4 +54,5 @@ jobs:
         with:
           flutter-version: '3.44.0'
       - run: flutter pub get
+      - run: flutter analyze
       - run: flutter test

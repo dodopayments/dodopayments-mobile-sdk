@@ -13,3 +13,30 @@ updates:
     labels:
       - "dependencies"
     open-pull-requests-limit: 5
+
+  # Lockfile and dev-dependency bumps for the React Native package, grouped
+  # into one weekly PR instead of one PR per transitive package.
+  - package-ecosystem: "npm"
+    directory: "/react-native"
+    schedule:
+      interval: "weekly"
+    groups:
+      npm-dependencies:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+    open-pull-requests-limit: 5
+
+  # Dev dependencies of the Flutter plugin (pigeon, flutter_lints).
+  - package-ecosystem: "pub"
+    directory: "/flutter"
+    schedule:
+      interval: "weekly"
+    groups:
+      pub-dependencies:
+        patterns:
+          - "*"
+    labels:
+      - "dependencies"
+    open-pull-requests-limit: 5
