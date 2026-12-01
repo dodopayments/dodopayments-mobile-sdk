@@ -13,7 +13,7 @@ maps the result back.
 
 ```yaml
 dependencies:
-  dodopayments_checkout: ^1.0.0
+  dodopayments_checkout: ^1.2.0
 ```
 
 Requirements: Flutter 3.44+ / Dart 3.12+, iOS 16+ (built with Xcode 26+ / Swift 6.2+, which the iOS core needs), Android minSdk 23.
@@ -40,13 +40,12 @@ your app:
   ```
 
   **If your `MainActivity` sets `android:taskAffinity=""`** (the stock
-  `flutter create` default since Flutter 3.22): Android cores up to
-  `kotlin-v1.1.2` lose the checkout result on return, on every device,
-  surfacing `PLATFORM_ERROR: Checkout was launched without its parameters.`
-  Later cores deliver the redirect into the checkout's own task, so no
-  manifest change is needed. On an older core, remove the attribute from
-  `MainActivity` (it guards against task hijacking, flutter/flutter#144018,
-  so prefer upgrading).
+  `flutter create` default since Flutter 3.22): from 1.2.0 the plugin
+  handles it, so no manifest change is needed. Before 1.2.0 the checkout
+  result was lost on return, on every device, surfacing `PLATFORM_ERROR:
+  Checkout was launched without its parameters.` If you can't upgrade,
+  remove the attribute from `MainActivity` (it guards against task
+  hijacking, flutter/flutter#144018, so prefer upgrading).
 
 ## Use
 

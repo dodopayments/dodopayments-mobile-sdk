@@ -45,7 +45,7 @@ npm i @dodopayments/react-native-checkout
 ```yaml
 # pubspec.yaml
 dependencies:
-  dodopayments_checkout: ^1.0.0
+  dodopayments_checkout: ^1.2.0
 ```
 
 Check each SDK's README (linked below) for setup and usage.
