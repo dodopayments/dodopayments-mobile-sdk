@@ -40,15 +40,13 @@ your app:
   ```
 
   **If your `MainActivity` sets `android:taskAffinity=""`** (the stock
-  `flutter create` template default, meant to stop the launcher icon from
-  resurrecting a stale engine instance), remove it or give the SDK's
-  activities the same explicit affinity. The SDK's own activities inherit
-  the app's default task affinity, and leaving `MainActivity` on a different
-  one is a real mismatch — some OEM Android skins (observed on Vivo) can
-  then treat a long-lived Custom Tab's return as belonging to a different
-  task and recreate the SDK's host activity from scratch, losing the
-  in-flight checkout and surfacing `PLATFORM_ERROR: Checkout was launched
-  without its parameters.`
+  `flutter create` default since Flutter 3.22): Android cores up to
+  `kotlin-v1.1.2` lose the checkout result on return, on every device,
+  surfacing `PLATFORM_ERROR: Checkout was launched without its parameters.`
+  Later cores deliver the redirect into the checkout's own task, so no
+  manifest change is needed. On an older core, remove the attribute from
+  `MainActivity` (it guards against task hijacking, flutter/flutter#144018,
+  so prefer upgrading).
 
 ## Use
 

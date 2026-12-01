@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Fix: the checkout result is no longer lost when the app's launcher
+  activity has `android:taskAffinity=""` (the `flutter create` default).
+  Chrome starts the redirect with `FLAG_ACTIVITY_NEW_TASK`, and an empty
+  affinity never matches an existing task, so `BrowserRedirectActivity`
+  landed in a new task, created a fresh host with no parameters, and
+  reported `PLATFORM_ERROR` for a payment that went through, with the
+  Custom Tab left on screen. The redirect is now delivered into the live
+  host's own task through `ActivityManager.AppTask`, so the result arrives
+  regardless of the app's affinity setup, and the throwaway task is
+  removed from Recents. This happened on every device, not only some OEM
+  skins (#38).
+
 ## 1.1.2
 
 - Distribution moves from Maven Central to JitPack. The dependency is now
