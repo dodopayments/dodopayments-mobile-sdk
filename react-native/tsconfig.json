@@ -5,6 +5,7 @@
     "moduleResolution": "bundler",
     "jsx": "react-native",
     "lib": ["esnext"],
+    "types": ["jest"],
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
