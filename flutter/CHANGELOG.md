@@ -1,13 +1,24 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
+- Fix (Android): the checkout result is no longer lost when `MainActivity`
+  has `android:taskAffinity=""`, the `flutter create` default since
+  Flutter 3.22. The return used to surface `PLATFORM_ERROR: Checkout was
+  launched without its parameters.` for a payment that went through, with
+  the Custom Tab left on screen, on every device. Comes from the Android
+  core, now `kotlin-v1.1.3`.
+- Android: builds with Android Gradle Plugin 9's built-in Kotlin. The plugin
+  applies `kotlin-android` only when AGP hasn't registered Kotlin itself,
+  and sets `jvmTarget` on the Kotlin compile tasks.
 - iOS: Swift Package Manager support. The plugin now ships
   `ios/dodopayments_checkout/Package.swift`, so apps with Swift Package
   Manager enabled (the default since Flutter 3.44) no longer need a Podfile
   for it. CocoaPods keeps working: the podspec compiles the same sources,
   which moved from `ios/Classes/` to
-  `ios/dodopayments_checkout/Sources/dodopayments_checkout/`.
+  `ios/dodopayments_checkout/Sources/dodopayments_checkout/`. Building the
+  iOS side needs Xcode 26+ (Swift 6.2), as before.
+- Pigeon-generated messages regenerated with pigeon 30.
 
 ## 1.1.1
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.3
+
+- Fix (Android): the checkout result is no longer lost when the app's
+  launcher activity has `android:taskAffinity=""`. The redirect is now
+  delivered into the checkout's own task, so the result arrives regardless
+  of the app's affinity setup. Comes from the Android core, now
+  `kotlin-v1.1.3`.
+- Android: builds with Android Gradle Plugin 9's built-in Kotlin. The
+  module applies `org.jetbrains.kotlin.android` only when AGP hasn't
+  registered Kotlin itself, and sets `jvmTarget` on the Kotlin compile
+  tasks.
+
 ## 1.2.2
 
 - Fix: `checkoutUrl` now also accepts the 8-character payment link URL

@@ -3,7 +3,7 @@
 // This module contains NO checkout logic — it bridges the Pigeon channel to
 // the native Android core, com.github.dodopayments:dodopayments-mobile-sdk.
 group = "com.dodopayments.checkout_flutter"
-version = "1.1.1"
+version = "1.2.0"
 
 buildscript {
     // Kotlin and compileSdk match mobile-sdk/kotlin (2.1.20 / 35). AGP here is
@@ -79,6 +79,6 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
 dependencies {
     // The real SDK. All checkout logic (Custom Tab launch, return
     // interception, result parsing, abandoned-session store) lives here.
-    implementation("com.github.dodopayments:dodopayments-mobile-sdk:kotlin-v1.1.2")
+    implementation("com.github.dodopayments:dodopayments-mobile-sdk:kotlin-v1.1.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 }

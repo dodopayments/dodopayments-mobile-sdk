@@ -18,7 +18,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'dodopayments_checkout'
-  s.version          = '1.1.1'
+  s.version          = '1.2.0'
   s.summary          = "Dodo Payments hosted checkout in a system browser tab."
   s.description      = <<-DESC
 Thin Flutter bridge to the Dodo Payments iOS checkout core. Opens the hosted

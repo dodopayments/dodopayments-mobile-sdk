@@ -71,7 +71,7 @@ dependencies {
   implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0"
 
   // Checkout logic lives in the Android core SDK.
-  implementation "com.github.dodopayments:dodopayments-mobile-sdk:kotlin-v1.1.2"
+  implementation "com.github.dodopayments:dodopayments-mobile-sdk:kotlin-v1.1.3"
 }
 
 if (isNewArchitectureEnabled()) {
