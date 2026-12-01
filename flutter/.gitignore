@@ -16,7 +16,11 @@ ios/.symlinks/
 Pods/
 
 # Vendored at build time by scripts/sync-ios-core.sh
-ios/DodoCheckoutCore/*.swift
+ios/dodopayments_checkout/Sources/dodopayments_checkout/DodoCheckoutCore/*.swift
+
+# Swift Package Manager
+ios/dodopayments_checkout/.build/
+ios/dodopayments_checkout/.swiftpm/
 
 # Android
 android/.gradle/

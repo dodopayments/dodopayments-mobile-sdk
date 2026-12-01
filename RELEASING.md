@@ -36,7 +36,8 @@ Publishes via GitHub Actions OIDC — no long-lived secret. One-time setup:
    dart pub publish
    ```
 
-   `sync-ios-core.sh` is not optional. `ios/DodoCheckoutCore/` is git-ignored
+   `sync-ios-core.sh` is not optional. The vendored
+   `ios/dodopayments_checkout/Sources/dodopayments_checkout/DodoCheckoutCore/` is git-ignored
    and only materialised by that script, so skipping it publishes a package
    with no iOS implementation. Confirm the tree it prints lists the
    `DodoCheckoutCore` files before answering `y`.

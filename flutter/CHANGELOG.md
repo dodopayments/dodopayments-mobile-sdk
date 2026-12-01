@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- iOS: Swift Package Manager support. The plugin now ships
+  `ios/dodopayments_checkout/Package.swift`, so apps with Swift Package
+  Manager enabled (the default since Flutter 3.44) no longer need a Podfile
+  for it. CocoaPods keeps working: the podspec compiles the same sources,
+  which moved from `ios/Classes/` to
+  `ios/dodopayments_checkout/Sources/dodopayments_checkout/`.
+
 ## 1.1.1
 
 - Fix: `checkoutUrl` now also accepts the 8-character payment link URL

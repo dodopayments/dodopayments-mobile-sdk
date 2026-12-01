@@ -6,7 +6,9 @@
 # updates in Dec 2026 (plan §6/§7). The core types therefore live in the same
 # module as the plugin — the plugin code does not `import DodoCheckout`.
 #
-# The core is vendored into ios/DodoCheckoutCore/ by scripts/sync-ios-core.sh
+# The core is vendored into
+# ios/dodopayments_checkout/Sources/dodopayments_checkout/DodoCheckoutCore/ by
+# scripts/sync-ios-core.sh
 # rather than globbed from ../../swift directly — CocoaPods does not reliably
 # resolve source_files globs that escape the podspec's own directory through
 # the plugin symlink Flutter installs under. Run that script (it defaults to
@@ -28,7 +30,9 @@ returns a typed result. Zero networking; holds no API key.
   s.author           = { 'Dodo Payments' => 'support@dodopayments.com' }
   s.source           = { :path => '.' }
 
-  s.source_files     = 'Classes/**/*.swift', 'DodoCheckoutCore/**/*.swift'
+  # Same sources as ios/dodopayments_checkout/Package.swift, so CocoaPods and
+  # Swift Package Manager apps build the same plugin.
+  s.source_files     = 'dodopayments_checkout/Sources/dodopayments_checkout/**/*.swift'
 
   s.dependency 'Flutter'
   # Aligned with mobile-sdk/swift (Package.swift platforms iOS 16 / language mode 6).

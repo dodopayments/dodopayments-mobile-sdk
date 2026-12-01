@@ -9,7 +9,7 @@
 // which rewrites:
 //   lib/src/messages.g.dart
 //   android/src/main/kotlin/com/dodopayments/checkout_flutter/Messages.g.kt
-//   ios/Classes/Messages.g.swift
+//   ios/dodopayments_checkout/Sources/dodopayments_checkout/Messages.g.swift
 //
 // The DTOs here are wire types only. The public Dart API (CheckoutParams,
 // CheckoutResult, CheckoutException, ...) lives in lib/src and is mapped
@@ -23,7 +23,7 @@ import 'package:pigeon/pigeon.dart';
     kotlinOut:
         'android/src/main/kotlin/com/dodopayments/checkout_flutter/Messages.g.kt',
     kotlinOptions: KotlinOptions(package: 'com.dodopayments.checkout_flutter'),
-    swiftOut: 'ios/Classes/Messages.g.swift',
+    swiftOut: 'ios/dodopayments_checkout/Sources/dodopayments_checkout/Messages.g.swift',
     dartPackageName: 'dodopayments_checkout',
   ),
 )
