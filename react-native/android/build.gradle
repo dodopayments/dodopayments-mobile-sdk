@@ -39,6 +39,8 @@ android {
   compileSdkVersion safeExtGet("compileSdkVersion", 35)
 
   defaultConfig {
+    // 24, not the Kotlin core's 23: React Native itself requires minSdk 24
+    // since 0.76, below the 0.77 peer floor, so 23 would gain nothing.
     minSdkVersion safeExtGet("minSdkVersion", 24)
     targetSdkVersion safeExtGet("targetSdkVersion", 35)
     buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
