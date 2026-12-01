@@ -21,9 +21,23 @@ updates:
     schedule:
       interval: "weekly"
     groups:
+      # Majors come as their own PRs so one breaking tool can't block the rest.
       npm-dependencies:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # ts-jest 29 declares peer typescript <7.
+      - dependency-name: "typescript"
+        versions: [">=7"]
+      # The dev react-native/react pair is what the codegen spec is typechecked
+      # against. Newer releases ship types under types_generated/ and need the
+      # namespaced CodegenTypes, which the 0.77 peer floor can't use yet (see the
+      # TODO in src/NativeDodoCheckout.ts). Bump these with that migration.
+      - dependency-name: "react-native"
+      - dependency-name: "react"
     labels:
       - "dependencies"
     open-pull-requests-limit: 5
