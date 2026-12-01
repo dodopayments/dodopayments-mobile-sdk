@@ -27,7 +27,7 @@ dev_dependencies:
   #   dart run pigeon --input pigeons/messages.dart
   # The three Messages.* files are checked in (may be hand-maintained in lockstep
   # with this schema). All three MUST agree on field order and custom type-ids.
-  pigeon: ^27.3.0
+  pigeon: ">=27.3.0 <31.0.0"
 
 flutter:
   plugin:
